@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body ng-app="myApp" ng-controller="myCntrl" class="container mt-4">
+<h2 class="mb-3">Car Like/Dislike Tracker</h2>
+<!-- Top Rated Car Section -->
+<div class="alert alert-info" role="alert" ng-if="getTopRatedCar()">
+  <strong>Top Rated Car:</strong> {{ getTopRatedCar().name }} 
+  ({{ getTopRatedCar().like }} Likes)
+</div>
+<button class="btn btn-secondary mb-3" ng-click="resetAll()">Reset All</button>
+<!-- Responsive Table -->
+<div class="table-responsive">
+  <table class="table table-bordered table-striped text-center">
+  <thead class="thead-dark">
+  <tr>
+    <th>Name</th>
+    <th>Like</th>
+    <th>Dislike</th>
+    <th>Total Votes</th>
+    <th>Like vs Dislike</th>
+    <th>Actions</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr ng-repeat="car in cars">
+    <td>{{ car.name }}</td>
+    <td>{{ car.like }}</td>
+    <td>{{ car.disLike }}</td>
+    <td>{{ car.like + car.disLike }}</td>
+    <td>
+      <div class="progress" style="height: 20px;">
+        <div class="progress-bar bg-success" role="progressbar" 
+             ng-style="{width: getLikePercentage(car) + '%'}">
+          {{ getLikePercentage(car) }}%
+        </div>
+        <div class="progress-bar bg-danger" role="progressbar" 
+             ng-style="{width: (100 - getLikePercentage(car)) + '%'}">
+        </div>
+      </div>
+    </td>
+    <td>
+      <button class="btn btn-success btn-sm" ng-click="incrementLike(car)">Like</button>
+      <button class="btn btn-danger btn-sm" ng-click="incrementDisLike(car)">Dislike</button>
+      <button class="btn btn-warning btn-sm" ng-click="resetVotes(car)">Reset</button>
+    </td>
+  </tr>
+  </tbody>
+  </table>
+</div>
+
+<script>
+var myApp = angular.module("myApp", []);
+myApp.controller("myCntrl", function($scope) {
+  var storedData = localStorage.getItem("carVotes");
+  $scope.cars = storedData ? JSON.parse(storedData) : [
+    { name: "Mercedes", like: 0, disLike: 0 },
+    { name: "BMW", like: 0, disLike: 0 },
+    { name: "Jaguar", like: 0, disLike: 0 },
+    { name: "TATA", like: 0, disLike: 0 }
+  ];
+
+  function saveToLocalStorage() {
+    localStorage.setItem("carVotes", JSON.stringify($scope.cars));
+  }
+
+  $scope.incrementLike = function(car) {
+    car.like++;
+    saveToLocalStorage();
+  };
+
+  $scope.incrementDisLike = function(car) {
+    car.disLike++;
+    saveToLocalStorage();
+  };
+
+  $scope.resetVotes = function(car) {
+    car.like = 0;
+    car.disLike = 0;
+    saveToLocalStorage();
+  };
+
+  $scope.resetAll = function() {
+    $scope.cars.forEach(function(car) {
+      car.like = 0;
+      car.disLike = 0;
+    });
+    saveToLocalStorage();
+  };
+
+  $scope.getLikePercentage = function(car) {
+    var total = car.like + car.disLike;
+    return total === 0 ? 0 : Math.round((car.like / total) * 100);
+  };
+
+  $scope.getTopRatedCar = function() {
+    if ($scope.cars.length === 0) return null;
+    return $scope.cars.reduce(function(prev, current) {
+      return (current.like > prev.like) ? current : prev;
+    });
+  };
+});
+</script>
+</body>
+</html>

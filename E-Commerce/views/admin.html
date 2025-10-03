@@ -1,0 +1,90 @@
+<div class="mx-5">
+  <h3 class="mb-3">Admin Dashboard</h3>
+
+  <div ng-if="message" class="alert alert-info">{{ message }}</div>
+
+  <!-- Add Product Button -->
+  <button class="btn btn-success mb-3" ng-click="openAddModal()">+ Add Product</button>
+
+  <!-- Modal Overlay -->
+  <div class="modal fade" ng-class="{ show: showModal }"
+    ng-style="showModal ? {'display':'block', 'background':'rgba(0,0,0,0.5)'} : {}">
+    <div class="modal-dialog modal-dialog-centered">
+      <form class="modal-content" ng-submit="editing ? update() : add()" name="addUserForm">
+        <div class="modal-header">
+          <h5 class="modal-title">{{ editing ? 'Edit Product' : 'Add Product' }}</h5>
+          <button type="button" class="btn-close" ng-click="closeModal()"></button>
+        </div>
+
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label">Title</label><span style="color: red;">*</span>
+            <input class="form-control" ng-model="form.title" required name="title">
+            <span class="text-danger" ng-show="addUserForm.title.$touched && addUserForm.title.$invalid">Title is required.</span>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Description</label><span style="color: red;">*</span>
+            <textarea class="form-control" ng-model="form.description" name="description"></textarea>
+            <span class="text-danger" ng-show="addUserForm.description.$touched && addUserForm.description.$invalid">Description is required.</span>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Price</label><span style="color: red;">*</span>
+            <input type="number" class="form-control" ng-model="form.price" required name="price">
+            <span class="text-danger" ng-show="addUserForm.price.$touched && addUserForm.price.$invalid">Price is required and must be a number.</span>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Upload Image</label><span style="color: red;">*</span>
+            <input type="file" id="userImage" class="form-control" file-reader="form.image" accept="image/*" required name="image">
+            <span class="text-danger" ng-show="addUserForm.image.$touched && addUserForm.image.$invalid">Image is required.</span>
+          </div>
+
+          <div class="mb-3" ng-if="form.image">
+            <label class="form-label">Preview:</label><br>
+            <img ng-src="{{form.image}}" class="img-thumbnail" style="max-height:100px;">
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button class="btn btn-success" type="submit">{{ editing ? 'Update' : 'Add' }}</button>
+          <button type="button" class="btn btn-secondary" ng-click="closeModal()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Existing Products Table -->
+  <h5 class="mt-4">Existing Products</h5>
+  <div class="table-responsive">
+    <table class="table table-bordered table-striped align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>Title</th>
+          <th>Description</th>
+          <th>Price (₹)</th>
+          <th>Image</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr ng-repeat="p in products">
+          <td>{{ p.title }}</td>
+          <td>{{ p.description }}</td>
+          <td>₹{{ p.price }}</td>
+          <td>
+            <img ng-if="p.image" ng-src="{{ p.image }}" class="img-thumbnail" style="height:50px; object-fit:cover;">
+          </td>
+          <td>
+            <button class="btn btn-sm btn-success me-1" ng-click="openEditModal(p)">Edit</button>
+            <button class="btn btn-sm btn-danger" ng-click="delete(p.id)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div ng-if="products.length === 0" class="alert alert-warning">
+    No products available.
+  </div>
+</div>

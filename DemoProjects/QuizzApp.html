@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz App</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+</head>
+<body ng-app="quizApp" ng-controller="quizCtrl" class="bg-light p-5">
+
+<div class="container">
+  <h2 class="text-center mb-4">Quiz with Timer</h2>
+
+  <!-- Timer -->
+  <div class="text-center mb-3">
+    <h4>Time Left: {{ minutes | number:2 }}:{{ seconds | number:2 }}</h4>
+  </div>
+
+  <!-- Quiz Questions -->
+  <form ng-submit="submitQuiz()" class="card p-4 shadow" ng-if="!showResult">
+    <div ng-repeat="q in questions" class="mb-4">
+      <h5>{{ $index + 1 }}. {{ q.question }}</h5>
+      <div ng-repeat="opt in q.options" class="form-check">
+        <input class="form-check-input" type="radio"
+               name="q{{$parent.$index}}" ng-model="q.selected" ng-value="opt" required>
+        <label class="form-check-label">{{ opt }}</label>
+      </div>
+    </div>
+    <button type="submit" class="btn btn-primary w-100">Submit Quiz</button>
+  </form>
+
+  <!-- Results -->
+  <div class="card p-4 shadow mt-4" ng-if="showResult">
+    <h4 class="text-center mb-3">Score: {{ score }}/{{ questions.length }}</h4>
+    <ul class="list-group">
+      <li class="list-group-item"
+          ng-class="{'list-group-item-success': q.selected === q.answer, 'list-group-item-danger': q.selected !== q.answer}"
+          ng-repeat="q in questions">
+        <strong>{{ q.question }}</strong><br>
+        Your Answer: {{ q.selected || 'Not answered' }} <br>
+        Correct Answer: {{ q.answer }}
+      </li>
+    </ul>
+    <button class="btn btn-secondary w-100 mt-3" ng-click="restartQuiz()">Restart Quiz</button>
+  </div>
+</div>
+
+<script>
+  var app = angular.module("quizApp", []);
+  app.controller("quizCtrl", function($scope, $interval) {
+
+    $scope.questions = [
+      { question: "Capital of France?", options: ["Paris","London","Berlin","Madrid"], answer: "Paris" },
+      { question: "Language that runs in browser?", options: ["Java","C","Python","JavaScript"], answer: "JavaScript" },
+      { question: "What does CSS stand for?", options: ["Central Style Sheets","Cascading Style Sheets","Cascading Simple Sheets","Creative Style Sheets"], answer: "Cascading Style Sheets" }
+    ];
+
+    $scope.showResult = false;
+    $scope.score = 0;
+    $scope.minutes = 1;
+    $scope.seconds = 0;
+    var timer;
+
+    function startTimer() {
+      timer = $interval(() => {
+        if ($scope.seconds === 0) {
+          if ($scope.minutes === 0) return $scope.submitQuiz();
+          $scope.minutes--; $scope.seconds = 59;
+        } else $scope.seconds--;
+      }, 1000);
+    }
+
+    $scope.submitQuiz = function() {
+      if (angular.isDefined(timer)) $interval.cancel(timer);
+      $scope.score = $scope.questions.filter(q => q.selected === q.answer).length;
+      $scope.showResult = true;
+    };
+
+    $scope.restartQuiz = function() {
+      $scope.questions.forEach(q => q.selected = null);
+      $scope.showResult = false;
+      $scope.score = 0;
+      $scope.minutes = 1; $scope.seconds = 0;
+      startTimer();
+    };
+
+    startTimer();
+  });
+</script>
+</body>
+</html>

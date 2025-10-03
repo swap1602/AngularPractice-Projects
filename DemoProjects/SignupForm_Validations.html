@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AngularJS Signup Form</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+  <style>
+    .container {
+      max-width: 500px;
+      margin-top: 40px;
+    }
+    .error {
+      color: red;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body ng-app="signupApp" ng-controller="signupCtrl" class="container">
+  <h2 class="text-center">Signup Form</h2>
+  <hr>
+  <form name="signupForm" novalidate>
+    <!-- Full Name -->
+    <div class="form-group">
+      <label>Full Name:</label>
+      <input type="text" name="fullname" ng-model="user.fullname"
+             ng-required="true" class="form-control">
+      <span class="error"
+            ng-show="signupForm.fullname.$touched && signupForm.fullname.$error.required">
+        Full Name is required.
+      </span>
+    </div>
+    <!-- Username -->
+    <div class="form-group">
+      <label>Username:</label>
+      <input type="text" name="username" ng-model="user.username"
+             ng-minlength="3" ng-maxlength="10" ng-required="true" class="form-control">
+      <span class="error" ng-show="signupForm.username.$error.required && signupForm.username.$touched">
+        Username is required.
+      </span>
+      <span class="error" ng-show="signupForm.username.$error.minlength">
+        Username too short (min 3).
+      </span>
+      <span class="error" ng-show="signupForm.username.$error.maxlength">
+        Username too long (max 10).
+      </span>
+    </div>
+    <!-- Email -->
+    <div class="form-group">
+      <label>Email:</label>
+      <input type="email" name="email" ng-model="user.email" ng-required="true" class="form-control">
+      <span class="error" ng-show="signupForm.email.$touched && signupForm.email.$error.required">
+        Email is required.
+      </span>
+      <span class="error" ng-show="signupForm.email.$error.email">
+        Invalid email format.
+      </span>
+    </div>
+    <!-- Password -->
+    <div class="form-group">
+      <label>Password:</label>
+      <input type="password" name="password" ng-model="user.password"
+             ng-minlength="6" ng-required="true" class="form-control">
+      <span class="error" ng-show="signupForm.password.$error.required && signupForm.password.$touched">
+        Password is required.
+      </span>
+      <span class="error" ng-show="signupForm.password.$error.minlength">
+        Minimum 6 characters required.
+      </span>
+    </div>
+    <!-- Confirm Password -->
+    <div class="form-group">
+      <label>Confirm Password:</label>
+      <input type="password" name="confirmPassword" ng-model="user.confirmPassword"
+             ng-required="true" class="form-control">
+      <span class="error" ng-show="signupForm.confirmPassword.$touched && signupForm.confirmPassword.$error.required">
+        Confirm Password is required.
+      </span>
+      <span class="error" ng-show="user.confirmPassword !== user.password && signupForm.confirmPassword.$dirty">
+        Passwords do not match.
+      </span>
+    </div>
+    <!-- Phone -->
+    <div class="form-group">
+      <label>Phone:</label>
+      <input type="text" name="phone" ng-model="user.phone"
+             ng-pattern="/^[0-9]{10}$/" ng-required="true" class="form-control">
+      <span class="error" ng-show="signupForm.phone.$error.required && signupForm.phone.$touched">
+        Phone is required.
+      </span>
+      <span class="error" ng-show="signupForm.phone.$error.pattern">
+        Must be exactly 10 digits.
+      </span>
+    </div>
+    <!-- Age -->
+    <div class="form-group">
+      <label>Age:</label>
+      <input type="number" name="age" ng-model="user.age"
+             min="18" max="60" ng-required="true" class="form-control">
+      <span class="error" ng-show="signupForm.age.$error.required && signupForm.age.$touched">
+        Age is required.
+      </span>
+      <span class="error" ng-show="signupForm.age.$error.min">Too young (min 18).</span>
+      <span class="error" ng-show="signupForm.age.$error.max">Too old (max 60).</span>
+    </div>
+    <!-- Submit -->
+    <button type="submit" class="btn btn-success btn-block"
+            ng-disabled="signupForm.$invalid || user.confirmPassword !== user.password"
+            ng-click="submitForm()">
+      Signup
+    </button>
+  </form>
+
+  <div class="alert alert-success" ng-if="submitted" style="margin-top:15px;">
+    Signup Successful! Welcome, {{ user.fullname }} 
+  </div>
+
+  <script>
+    var app = angular.module("signupApp", []);
+    app.controller("signupCtrl", function($scope) {
+      $scope.user = {};
+      $scope.submitted = false;
+
+      $scope.submitForm = function() {
+        if ($scope.signupForm.$valid && $scope.user.password === $scope.user.confirmPassword) {
+          $scope.submitted = true;
+        }
+      };
+    });
+  </script>
+</body>
+</html>

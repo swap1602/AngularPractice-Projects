@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="ecommerceApp">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini E-commerce Product Filter</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- AngularJS -->
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+</head>
+
+<body ng-controller="MainCtrl" class="container py-4">
+
+  <h1 class="mb-4 text-primary">Mini E-commerce Product Filter</h1>
+
+  <!-- Filters -->
+  <div class="row mb-3">
+    <div class="col-md-3 mb-2">
+      <input type="text" class="form-control" ng-model="searchName" placeholder="Search by name...">
+    </div>
+    <div class="col-md-3 mb-2">
+      <select class="form-select" ng-model="selectedCategory">
+        <option value="">All Categories</option>
+        <option ng-repeat="c in categories">{{ c }}</option>
+      </select>
+    </div>
+    <div class="col-md-2 mb-2">
+      <input type="number" class="form-control" ng-model="minPrice" placeholder="Min Price">
+    </div>
+    <div class="col-md-2 mb-2">
+      <input type="number" class="form-control" ng-model="maxPrice" placeholder="Max Price">
+    </div>
+    <div class="col-md-2 mb-2">
+      <select class="form-select" ng-model="sortOrder">
+        <option value="asc">Sort Price ↑</option>
+        <option value="desc">Sort Price ↓</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Product List -->
+  <ul class="list-group">
+    <li class="list-group-item d-flex justify-content-between align-items-center"
+        ng-repeat="p in products 
+                  | startsWith:searchName 
+                  | categoryFilter:selectedCategory
+                  | priceRange:minPrice:maxPrice
+                  | orderBy:'price':sortOrder==='desc'">
+      <div>
+        {{ p.name | capitalize }} 
+        <span class="badge rounded-pill ms-2" ng-class="{'bg-success': p.price<20000,'bg-warning': p.price>=20000}">
+          {{ p.price<20000 ? 'Cheap' : 'Expensive' }}
+        </span>
+      </div>
+      <span class="badge bg-primary">{{ p.price | currency:"₹" }}</span>
+    </li>
+    <li class="list-group-item" ng-if="(products | startsWith:searchName | categoryFilter:selectedCategory | priceRange:minPrice:maxPrice).length === 0">
+      No products found
+    </li>
+  </ul>
+
+  <script>
+    var app = angular.module("ecommerceApp", []);
+
+    app.controller("MainCtrl", function ($scope) {
+      $scope.products = [
+        { name: "laptop", category: "Electronics", price: 50000 },
+        { name: "mobile", category: "Electronics", price: 20000 },
+        { name: "tv", category: "Electronics", price: 30000 },
+        { name: "tablet", category: "Electronics", price: 15000 },
+        { name: "headphones", category: "Accessories", price: 5000 },
+        { name: "smartwatch", category: "Accessories", price: 12000 },
+        { name: "sofa", category: "Furniture", price: 35000 },
+        { name: "chair", category: "Furniture", price: 8000 }
+      ];
+
+      // Extract unique categories
+      $scope.categories = [...new Set($scope.products.map(p => p.category))];
+
+      $scope.sortOrder = 'asc';
+    });
+
+    // Capitalize Filter
+    app.filter("capitalize", function () {
+      return function (input) {
+        if (!input) return "";
+        return input.charAt(0).toUpperCase() + input.slice(1).toLowerCase();
+      };
+    });
+
+    // Starts-with Filter
+    app.filter("startsWith", function () {
+      return function (items, searchText) {
+        if (!searchText) return items;
+        var searchLower = searchText.toLowerCase();
+        return items.filter(item => item.name.toLowerCase().indexOf(searchLower) === 0);
+      };
+    });
+
+    // Category Filter
+    app.filter("categoryFilter", function () {
+      return function (items, selectedCategory) {
+        if (!selectedCategory) return items;
+        return items.filter(item => item.category === selectedCategory);
+      };
+    });
+
+    // Price Range Filter
+    app.filter("priceRange", function () {
+      return function (items, min, max) {
+        if (!min && !max) return items;
+        return items.filter(item => {
+          if (min && max) return item.price >= min && item.price <= max;
+          if (min) return item.price >= min;
+          if (max) return item.price <= max;
+        });
+      };
+    });
+  </script>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

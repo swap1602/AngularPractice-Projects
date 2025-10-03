@@ -1,0 +1,19 @@
+
+<h3 class="text-success"> Completed Tasks</h3>
+<ul class="list-group w-50">
+  <li class="list-group-item" ng-repeat="task in tasks | filter:{done:true}">
+    <div class="d-flex justify-content-between align-items-center">
+      <div>
+        <span class="completed">{{task.name}}</span>
+        <span class="badge bg-danger ms-2" ng-if="task.priority==='High'">{{task.priority}}</span>
+        <span class="badge bg-warning text-dark ms-2" ng-if="task.priority==='Medium'">{{task.priority}}</span>
+        <span class="badge bg-success ms-2" ng-if="task.priority==='Low'">{{task.priority}}</span>
+        <small class="text-muted ms-2">{{task.due | date:"fullDate"}}</small>
+      </div>
+      <div>
+        <button class="btn btn-sm btn-secondary me-1" ng-click="toggleTask(task)">Mark Pending</button>
+        <button class="btn btn-sm btn-danger" ng-click="deleteTask(task)">Delete</button>
+      </div>
+    </div>
+  </li>
+</ul>

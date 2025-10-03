@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html ng-app="ecomApp">
+
+<head>
+  <meta charset="UTF-8">
+  <title>E-Commerce</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular-route.js"></script>
+
+  <!-- App -->
+  <script src="app.js"></script>
+
+  <!-- Services -->
+  <script src="services/authService.js"></script>
+  <script src="services/productService.js"></script>
+  <script src="services/cartService.js"></script>
+  <script src="services/IdService.js"></script>
+
+  <!-- Directives -->
+  <script src="directives/fileReader.js"></script>
+
+  <!-- Controllers -->
+  <script src="controllers/navCtrl.js"></script>
+  <script src="controllers/authCtrl.js"></script>
+  <script src="controllers/productsCtrl.js"></script>
+  <script src="controllers/adminCtrl.js"></script>
+  <script src="controllers/cartCtrl.js"></script>
+  <script src="controllers/adminRequestsCtrl.js"></script>
+  <script src="controllers/ordersCtrl.js"></script>
+
+  <style>
+    body {
+      min-height: 100vh;
+      background-color: #f8f9fa;
+    }
+
+    .navbar {
+      border-radius: 0.5rem;
+    }
+
+    .container {
+      max-width: 1200px;
+    }
+  </style>
+
+</head>
+
+<body>
+  <div class="container-fluid px-4" ng-controller="NavCtrl as nav">
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light mb-4 p-3 shadow-sm rounded">
+      <a class="navbar-brand fw-bold" href="#!/">E-Commerce</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item" ng-if="nav.isAuthenticated()"><a class="nav-link" href="#!/products">Products</a></li>
+          <li class="nav-item" ng-if="nav.isAuthenticated() && !nav.isAdmin()"><a class="nav-link"
+              href="#!/cart">Cart</a></li>
+          <li class="nav-item" ng-if="nav.isAuthenticated() && !nav.isAdmin()"><a class="nav-link" href="#!/orders">My
+              Orders</a></li>
+          <li class="nav-item" ng-if="nav.isAdmin()"><a class="nav-link" href="#!/admin">Add Product</a></li>
+          <li class="nav-item" ng-if="nav.isAdmin()"><a class="nav-link" href="#!/admin-requests">Requests</a></li>
+        </ul>
+
+        <ul class="navbar-nav">
+          <li class="nav-item me-2" ng-if="!nav.isAuthenticated()"><a class="nav-link" href="#!/login">Login</a></li>
+          <li class="nav-item me-2" ng-if="!nav.isAuthenticated()"><a class="nav-link" href="#!/signup">Signup</a></li>
+
+          <li class="nav-item dropdown" ng-if="nav.isAuthenticated()">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+              {{ nav.getCurrentUser().username }}
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="" ng-click="nav.logout()">Logout</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <!-- Angular Views -->
+  <div ng-view></div>
+
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

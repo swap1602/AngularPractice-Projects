@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stopwatch & Countdown</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+</head>
+<body ng-app="myApp" ng-controller="myCntrl" class="bg-light d-flex justify-content-center align-items-center vh-100">
+
+  <div class="card shadow p-4 text-center" style="width: 320px;">
+    <h4 class="mb-3"> Stopwatch /  Countdown</h4>
+
+    <!-- Mode Switch -->
+    <div class="form-check form-switch mb-3">
+      <input class="form-check-input" type="checkbox" ng-model="isCountdown">
+      <label class="form-check-label">{{ isCountdown ? 'Countdown Mode' : 'Stopwatch Mode' }}</label>
+    </div>
+
+    <!-- Countdown Input -->
+    <div class="mb-3" ng-if="isCountdown">
+      <label class="form-label">Enter Minutes:</label>
+      <input type="number" class="form-control text-center" ng-model="inputMinutes" min="1" placeholder="e.g. 1">
+    </div>
+
+    <!-- Timer -->
+    <h1 class="display-5 fw-bold mb-4">
+      {{ minutes | number:2 }}:{{ seconds | number:2 }}
+    </h1>
+
+    <!-- Controls -->
+    <div class="d-flex justify-content-between">
+      <button class="btn btn-success w-100 me-2" ng-click="start()">Start</button>
+      <button class="btn btn-warning w-100 me-2" ng-click="stop()">Stop</button>
+      <button class="btn btn-danger w-100" ng-click="reset()">Reset</button>
+    </div>
+  </div>
+
+<script>
+  var app = angular.module("myApp", []);
+  app.controller("myCntrl", function($scope, $interval) {
+    $scope.minutes = 0;
+    $scope.seconds = 0;
+    $scope.isCountdown = false;
+    $scope.inputMinutes = 1;
+
+    let timer;
+
+    function tick() {
+      if ($scope.isCountdown) {
+        // Countdown mode
+        if ($scope.minutes === 0 && $scope.seconds === 0) {
+          $scope.stop();
+          alert(" Time's up!");
+          return;
+        }
+        if ($scope.seconds === 0) {
+          $scope.minutes--;
+          $scope.seconds = 59;
+        } else {
+          $scope.seconds--;
+        }
+      } else {
+        // Stopwatch mode
+        $scope.seconds++;
+        if ($scope.seconds === 60) {
+          $scope.seconds = 0;
+          $scope.minutes++;
+        }
+      }
+    }
+
+    $scope.start = function() {
+      if (angular.isDefined(timer)) return;
+      if ($scope.isCountdown) {
+        $scope.minutes = parseInt($scope.inputMinutes) || 0;
+        $scope.seconds = 0;
+      }
+      timer = $interval(tick, 1000);
+    };
+
+    $scope.stop = function() {
+      if (angular.isDefined(timer)) {
+        $interval.cancel(timer);
+        timer = undefined;
+      }
+    };
+
+    $scope.reset = function() {
+      $scope.stop();
+      $scope.minutes = 0;
+      $scope.seconds = 0;
+    };
+  });
+</script>
+</body>
+</html>

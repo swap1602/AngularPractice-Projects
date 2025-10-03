@@ -1,0 +1,21 @@
+<div class="card p-4 w-50 mx-auto">
+  <h3>Login</h3>
+  <form ng-submit="login()">
+    <div class="mb-3">
+      <label>Username</label>
+      <input type="text" class="form-control" ng-model="username" required>
+    </div>
+    <div class="mb-3">
+      <label>Password</label>
+      <input type="password" class="form-control" ng-model="password" required>
+    </div>
+    <div class="mb-3">
+      <label>Role</label>
+      <select class="form-select" ng-model="role" required>
+        <option value="Student">Student</option>
+        <option value="Instructor">Instructor</option>
+      </select>
+    </div>
+    <button class="btn btn-primary w-100">Login</button>
+  </form>
+</div>

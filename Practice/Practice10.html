@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+table, th , td  {
+  border: 1px solid grey;
+  border-collapse: collapse;
+  padding: 5px;
+}
+table tr:nth-child(odd) {
+  background-color: #f1f1f1;
+}
+table tr:nth-child(even) {
+  background-color: #ffffff;
+}
+</style>
+<body>
+<div ng-app="myApp" ng-controller="recordsCtrl"> 
+<p style="color: red;" ng-if="errorMessage">{{ errorMessage }}</p>
+<table border="2" ng-if="myData.length > 0" >
+  <tr>
+    <th>Index</th>
+    <th>Name</th>
+    <th>City</th>
+    <th>Country</th>
+  </tr>
+  <tr ng-repeat="x in myData | orderBy : 'Country'">
+    <td>{{$index + 1}}</td>
+    <td>{{ x.Name }}</td>
+    <td>{{ x.City | lowercase}}</td>
+    <td>{{ x.Country | uppercase }}</td>
+  </tr>
+</table>
+</div>
+<script>
+var app = angular.module('myApp', []);
+app.controller('recordsCtrl', function($scope, $http) {
+  $http.get("Records.php").
+    then(function (response) {
+      $scope.myData = response.data.records;
+  },
+  function(error){
+        $scope.myData = [];
+        $scope.statuscode = error.status; 
+        $scope.errorMessage = "Error: " + error.status + " - " + error.statusText;
+  }
+);
+});
+</script>
+</body>
+</html>

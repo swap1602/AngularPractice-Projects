@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Login Toggle</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+
+<body class="container" ng-app="loginApp" ng-controller="loginController" style="margin-top:50px;">
+  <div class="panel panel-default">
+    <div class="panel-heading text-center">
+      <h3>Login Toggle Panel</h3>
+    </div>
+    <div class="panel-body text-center">
+      <button class="btn btn-primary" ng-click="toggleLogin()">
+        {{ isLoggedIn ? 'Logout' : 'Login' }}
+      </button>
+      <div class="alert alert-success" ng-if="isLoggedIn" style="margin-top:20px;">
+        <h4>Welcome, {{ user.name }}!</h4>
+        <p>Email: {{ user.email }}</p>
+      </div>
+    </div>
+  </div>
+
+<script>
+var app = angular.module("loginApp", []);
+app.controller("loginController", function($scope) {
+    $scope.isLoggedIn = false;
+    $scope.user = {
+        name: "Swapnil Limgude",
+        email: "swapnil@gmail.com"
+    };
+    $scope.toggleLogin = function() {
+        $scope.isLoggedIn = !$scope.isLoggedIn;
+    };
+});
+</script>
+</body>
+</html>

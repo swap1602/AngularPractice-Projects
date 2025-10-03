@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+        <style>
+            .error {
+                color: red;
+                font-size: 13px;
+            }
+            body {
+                font-family: Arial, sans-serif;
+                margin: 20px;
+            }
+            input.ng-invalid.ng-touched {
+                border-color: red;
+            }
+            input.ng-valid.ng-touched {
+                border-color: green;
+            }
+            button {
+                padding: 8px 16px;
+                background-color: #4CAF50;
+                color: white;
+                border: none;
+                border-radius: 4px;
+                cursor: pointer;
+            }
+            button:disabled {
+                background-color: #ccc;
+                cursor: not-allowed;
+            }
+        </style>     
+    <title>LoginForm</title>
+</head>
+<body ng-app="loginApp" ng-controller="loginController">
+    <h2>Login Form with Validations</h2>
+    <hr>
+    <form name="loginForm" ng-submit="login()" novalidate>
+        <p>Username: </p>
+        <input type="text"name="username" ng-model="user.username" ng-required="true" placeholder="Username">
+        <span ng-show="loginForm.username.$touched && loginForm.username.$error.required">Required</span> 
+        <br><br>
+        <p>Password: </p>
+        <input type="password" name="password" ng-model="user.password" ng-required="true" placeholder="Password">
+        <span ng-show="loginForm.password.$touched && loginForm.password.$error.required">Required</span>
+        <br><br>
+        <button type="submit" ng-disabled="loginForm.$invalid">Login</button>
+       </form>
+    <p> {{ status }}</p>
+
+<script>
+    var app = angular.module("loginApp", []);
+    app.controller("loginController",function($scope){
+        $scope.user={};
+        $scope.login = function(){
+            $scope.status = "Login Successful for " + $scope.user.username;
+        }
+    });
+</script>
+</body>
+</html>

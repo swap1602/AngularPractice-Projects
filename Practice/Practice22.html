@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+    <title>Document</title>
+</head>
+<body ng-app="myApp" ng-controller="myCntrl">
+    Name:<input type="text" ng-model="name" />
+    <h2>Hello {{ name }}!</h2>
+    <script>
+        var app = angular.module("myApp", []);
+        app.controller("myCntrl", function ($scope) {
+        $scope.name = "John";
+        $scope.$watch('name', function (newVal, oldVal) {
+            console.log("Name changed from", oldVal, "to", newVal);
+        });
+    });
+    </script>
+</body>
+</html>

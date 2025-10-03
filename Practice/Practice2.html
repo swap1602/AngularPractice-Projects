@@ -1,0 +1,21 @@
+<!-- Controller and directive-->
+<!DOCTYPE html>
+<html>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+<body>
+    <div ng-app="myApp" ng-controller="myController" ng-init="myCol='lightblue'">
+        Firstname: <input ng-style="{'background-color': myCol}" type="text" ng-model="fName">
+        <br>
+        Lastname: <input ng-style="{'background-color': myCol}" type="text" ng-model="lName">
+        <br>
+    Full Name: {{fName + " " + lName}}
+    </div>
+    <script>
+        var app = angular.module('myApp', []);
+        app.controller('myController', function ($scope) {
+            $scope.fName = "Swapnil";
+            $scope.lName = "Limgude";
+        });
+</script>
+</body>
+</html>

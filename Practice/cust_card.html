@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="myApp">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- AngularJS -->
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+  
+  <!-- Custom JS -->
+  <script src="cust_card.js"></script>
+  <script src="cust_card_control.js"></script>
+
+  <title>Custom Directive</title>
+</head>
+<body class="p-4">
+
+<div class="container" ng-controller="CardController">
+  <h2 class="mb-3">Add / Edit User</h2>
+
+  <div class="mb-3">
+    <cust-card info="user"></cust-card>
+  </div>
+
+  <div class="row g-3 mb-4">
+    <div class="col-md-4">
+      <input type="text" class="form-control" ng-model="user.name" placeholder="Enter Name">
+    </div>
+    <div class="col-md-4">
+      <input type="text" class="form-control" ng-model="user.email" placeholder="Enter Email">
+    </div>
+    <div class="col-md-4">
+      <input type="number" class="form-control" ng-model="user.age" placeholder="Enter Age">
+    </div>
+  </div>
+
+  <h3>Customers</h3>
+  <div class="row row-cols-1 row-cols-md-3 g-3">
+    <div class="col" ng-repeat="cust in customers">
+      <cust-card info="cust"></cust-card> 
+    </div>
+  </div>
+</div>
+
+<hr class="my-5">
+
+<div class="container" ng-controller="CardControlController">
+  <h2 class="mb-3">Customer List</h2>
+  <div class="row row-cols-1 row-cols-md-3 g-3">
+    <div class="col" ng-repeat="cust in customersList">
+      <cust-card-control info="cust"></cust-card-control>
+    </div>
+  </div>
+</div>
+
+<!-- Bootstrap JS (optional for components like modals) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
+    

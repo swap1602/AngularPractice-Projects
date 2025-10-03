@@ -1,0 +1,29 @@
+<div class="container mt-5">
+  <p style="text-align: center;">Sign in your account to continue</p>
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h2 class="text-center mb-4">Login</h2>
+          <form ng-submit="signin()">
+            <div class="mb-3">
+              <label class="form-label">Email</label><span style="color: red;">*</span>
+              <input type="email" class="form-control" ng-model="login.email" placeholder="Enter your email" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Password</label><span style="color: red;">*</span>
+              <input type="password" class="form-control" ng-model="login.password" placeholder="Enter password"
+                required>
+            </div>
+            <div class="d-flex justify-content-center">
+               <button type="submit" class="btn btn-primary">Login</button>
+            </div>
+            <p class="text-center mt-3 mb-0">
+              Not a Member? <a href="#!/signup">Create account</a>
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

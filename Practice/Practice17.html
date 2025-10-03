@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+<body>
+
+<div ng-app="clickEvent" ng-controller="clickController">
+<h2> {{ message }} </h2>
+<button ng-click="click()"> Click here</button>
+</div>
+<script>
+var app = angular.module("clickEvent", []);
+app.controller("clickController",function($scope){
+$scope.defmessage = "Hello! Welcome to AngularJS";
+$scope.clickmessage = "You have clicked the button!";
+$scope.message = $scope.defmessage;
+$scope.click = function(){
+if($scope.message === $scope.defmessage){
+    $scope.message = $scope.clickmessage;
+}
+else{
+    $scope.message = $scope.defmessage;
+}
+}
+});
+</script>
+</body>
+</html>

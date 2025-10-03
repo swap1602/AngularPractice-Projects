@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"></head>
+    <title>Document</title>
+    <style>
+    input.ng-invalid {
+    background-color: lightblue;
+}
+</style>
+<body>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+    <h2>AngularJS Form Validation</h2>
+    <form ng-app="" name="myForm">
+        Name: <input type="text" name="myName" ng-model="name" required>
+        <span style="color:red" ng-show="myForm.myName.$touched && myForm.myName.$invalid">
+            Name is required.
+        </span>
+        <br><br>
+        Email: <input type="email" name="myEmail" ng-model="email" required>
+        <span style="color:red" ng-show="myForm.myEmail.$touched && myForm.myEmail.$error.email && myForm.myEmail.$invalid">
+            Enter a valid email.
+        </span>
+        <br><br>
+        <button>Submit</button>
+         <h1>Status</h1>
+            {{myForm.myName.$valid}}
+            {{myForm.myEmail.$dirty}}
+    </form>
+</body>
+</html>

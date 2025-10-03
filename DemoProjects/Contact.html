@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Manager</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+</head>
+<body ng-app="myApp" ng-controller="contactCtrl" class="bg-light p-5">
+
+  <div class="container">
+    <h2 class="text-center mb-4">Contact Manager</h2>
+
+    <!-- Contact Form -->
+    <form name="contactForm" ng-submit="saveContact()" novalidate class="card p-3 shadow mb-4">
+      <div class="mb-3">
+        <label>Name</label>
+        <input type="text" class="form-control" ng-model="newContact.name" name="name" ng-required="true">
+        <small class="text-danger" ng-show="contactForm.$submitted && contactForm.name.$error.required">Name is required</small>
+      </div>
+
+      <div class="mb-3">
+        <label>Email</label>
+        <input type="email" class="form-control" ng-model="newContact.email" name="email" ng-required="true">
+        <small class="text-danger" ng-show="contactForm.$submitted && contactForm.email.$error.required">Email is required</small>
+        <small class="text-danger" ng-show="contactForm.$submitted && contactForm.email.$error.email">Enter a valid email</small>
+      </div>
+
+      <div class="mb-3">
+        <label>Phone</label>
+        <input type="text" class="form-control" ng-model="newContact.phone" name="phone" ng-pattern="/^\d{10}$/" ng-required="true">
+        <small class="text-danger" ng-show="contactForm.$submitted && contactForm.phone.$error.required">Phone is required</small>
+        <small class="text-danger" ng-show="contactForm.$submitted && contactForm.phone.$error.pattern">Must be 10 digits</small>
+      </div>
+
+      <button type="submit" class="btn btn-success w-100">
+        {{ editIndex === -1 ? 'Add Contact' : 'Update Contact' }}
+      </button>
+    </form>
+
+    <!-- Search -->
+    <input type="text" class="form-control mb-3" placeholder="Search contacts..." ng-model="searchText">
+
+    <!-- Contact List -->
+    <div class="card shadow p-3" ng-if="contacts.length > 0">
+      <h5>Saved Contacts</h5>
+      <ul class="list-group">
+        <li class="list-group-item d-flex justify-content-between align-items-center"
+            ng-repeat="c in contacts | filter:searchText">
+          <div>
+            <strong>{{ c.name }}</strong><br>
+            <small>{{ c.email }} | {{ c.phone }}</small>
+          </div>
+          <div>
+            <button class="btn btn-sm btn-primary me-2" ng-click="editContact($index)">Edit</button>
+            <button class="btn btn-sm btn-danger" ng-click="deleteContact($index)">Delete</button>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="alert alert-info mt-3" ng-if="contacts.length === 0">
+      No contacts saved yet.
+    </div>
+  </div>
+
+<script>
+  var app = angular.module("myApp", []);
+  app.controller("contactCtrl", function($scope) {
+    // Load from localStorage if available
+    $scope.contacts = JSON.parse(localStorage.getItem("contacts")) || [];
+    $scope.editIndex = -1; 
+
+    // Save contacts to localStorage
+    function saveToStorage() {
+      localStorage.setItem("contacts", JSON.stringify($scope.contacts));
+    }
+
+    $scope.saveContact = function() {
+      if ($scope.contactForm.$valid) {
+        if ($scope.editIndex === -1) {
+          $scope.contacts.push(angular.copy($scope.newContact));    //Add new contact
+        } else {
+          $scope.contacts[$scope.editIndex] = angular.copy($scope.newContact);  //Update existing contact
+          $scope.editIndex = -1;
+        }
+        $scope.newContact = {};     // Clear form
+        $scope.contactForm.$setPristine();
+        $scope.contactForm.$setUntouched();
+        saveToStorage(); 
+      }
+    };
+
+    $scope.editContact = function(index) {
+      $scope.newContact = angular.copy($scope.contacts[index]);
+      $scope.editIndex = index;
+    };
+
+    $scope.deleteContact = function(index) {
+      $scope.contacts.splice(index, 1);
+      if ($scope.editIndex === index) {
+        $scope.newContact = {};
+        $scope.editIndex = -1;
+      }
+      saveToStorage();
+    };
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+<div class="card p-4 w-75 mx-auto">
+  <h3>Announcements</h3>
+  
+  <div class="mb-3" ng-if="currentUser && currentUser.role==='Instructor'">
+    <input type="text" class="form-control mb-2" placeholder="Type announcement..." ng-model="message">
+    <button class="btn btn-primary" ng-click="broadcast()">Broadcast</button>
+  </div>
+
+  <ul class="list-group">
+    <li class="list-group-item" ng-repeat="log in logs track by $index">
+      {{log}}
+    </li>
+  </ul>
+</div>

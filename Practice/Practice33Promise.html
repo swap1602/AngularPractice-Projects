@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html ng-app="myApp">
+<head>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+</head>
+<body ng-controller="PromiseCtrl">
+
+  <h2>{{message}}</h2>
+  <button ng-click="orderFood()">Order Food</button>
+
+  <script>
+  var app = angular.module("myApp", []);
+
+  app.controller("PromiseCtrl", function($scope, $q, $timeout) {
+    $scope.message = "Click button to order...";
+ $scope.toggle = true;
+    function orderPizza() {
+      var deferred = $q.defer();
+
+      // Fake async task (2 sec wait)
+      $timeout(function() {
+        if ($scope.toggle) {
+          deferred.resolve(" Pizza is ready!");
+        } else {
+          deferred.reject(" Pizza burned!");
+        }
+        $scope.toggle = !$scope.toggle;
+      }, 2000);
+
+      return deferred.promise;
+    }
+
+    $scope.orderFood = function() {
+      $scope.message = "Waiting for food...";
+      orderPizza()
+  .then(function(successMsg) {
+    $scope.message = successMsg;
+  })
+  .catch(function(errorMsg) {   // Runs only on rejection
+    $scope.message = "Rejected: " + errorMsg;
+    console.log("Promise rejected:", errorMsg);
+  });
+    };
+  });
+  </script>
+</body>
+</html>

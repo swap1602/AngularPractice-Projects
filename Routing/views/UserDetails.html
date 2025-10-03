@@ -1,0 +1,94 @@
+<div class="container-fluid" ng-controller="UserDetailsController">
+  <div class="row justify-content-center">
+    <div class="col-12 col-lg-10">
+      <h2 class="mb-4">Contacts</h2>
+
+      <!-- Buttons: Add, Import, Export -->
+      <div class="mb-3 d-flex justify-content-start gap-2">
+        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addUserModal">
+          Add Contact
+        </button>
+        <button class="btn btn-secondary" ng-click="triggerImport()">
+          Import
+        </button>
+        <button class="btn btn-secondary" ng-click="export()">
+          Export
+        </button>
+      </div>
+      <input type="color" ng-model="col">
+      <button ng-click="test()">Change color</button>
+      <div>
+        <label ng-style="{'color': labelColor}">color</label>
+      </div>
+      <!-- Hidden file input for import -->
+      <input type="file" id="importFile" accept=".csv" style="display:none"
+        onchange="angular.element(this).scope().import(event)">
+
+      <!-- Add/Edit User Modal -->
+      <div class="modal fade" id="addUserModal" tabindex="-1" aria-labelledby="addUserModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+          <form name="addUserForm" ng-submit="addUser()" class="modal-content" novalidate>
+            <div class="modal-header">
+              <h5 class="modal-title" id="addUserModalLabel">Create New Contact</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+              <label class="form-label">Name</label><span style="color: red;">*</span>
+              <input type="text" class="form-control mb-2" placeholder="Name" ng-model="newUser.name" name="name"
+                required>
+              <div class="text-danger mb-2" ng-if="addUserForm.name.$touched && addUserForm.name.$error.required">
+                Name is required.
+              </div>
+
+              <label class="form-label">Email</label><span style="color: red;">*</span>
+              <input type="email" class="form-control mb-2" placeholder="Email" ng-model="newUser.email" name="email"
+                required ng-pattern="/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/">
+              <div class="text-danger mb-2" ng-if="addUserForm.email.$touched && addUserForm.email.$error.required">
+                Email is required.
+              </div>
+              <div class="text-danger mb-2" ng-if="addUserForm.email.$touched && addUserForm.email.$error.pattern">
+                Enter a valid email.
+              </div>
+
+              <label class="form-label">Phone No</label><span style="color: red;">*</span>
+              <input type="text" class="form-control mb-2" placeholder="Phone (10 digits)" ng-model="newUser.phone"
+                name="phone" required ng-pattern="/^[0-9]{10}$/">
+              <div class="text-danger mb-2" ng-if="addUserForm.phone.$touched && addUserForm.phone.$error.required">
+                Phone is required.
+              </div>
+              <div class="text-danger mb-2" ng-if="addUserForm.phone.$touched && addUserForm.phone.$error.pattern">
+                Enter a valid 10-digit phone number.
+              </div>
+
+              <label class="form-label">Image</label>
+              <input type="file" id="userImage" class="form-control mb-2" accept="image/*"
+                onchange="angular.element(this).scope().uploadImage(this)">
+            </div>
+
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Discard</button>
+              <button type="submit" class="btn btn-success" ng-disabled="addUserForm.$invalid">Add</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Search -->
+      <div class="mb-3">
+        <input type="text" class="form-control" placeholder="Search by name or email..." ng-model="searchText">
+      </div>
+
+      <!-- Contact Cards -->
+      <div class="row g-2">
+        <div class="col-12 col-sm-6 col-md-2 col-lg-2"
+          ng-repeat="contact in contacts | startsWithMulti:(searchText || ''):['name','email'] track by $index">
+          <contact-card contact="contact" index="$index" edit-index="editIndex" on-edit="editUser(index)"
+            on-delete="deleteUser(index)" on-update="addUser()" on-cancel="cancelEdit()"
+            on-image-upload="uploadImage($event, isEdit)">
+          </contact-card>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

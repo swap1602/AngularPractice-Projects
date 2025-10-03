@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+</head>
+<body>
+<div ng-app="app" ng-controller="MainCtrl">
+    <input ng-model="name" placeholder="Type name">
+    <p>Name: {{name}}</p>
+</div>
+
+<script>
+var app = angular.module("app", []);
+app.controller("MainCtrl", function($scope) {
+    $scope.name = "John";
+
+    $scope.$watch('name', function(newVal, oldVal) {
+        console.log("Name changed from", oldVal, "to", newVal);
+    });
+
+    // Change outside Angular
+    setTimeout(function() {
+        $scope.$apply(function() {
+            $scope.name = "Mike";
+        });
+    }, 2000);
+});
+</script>
+</body>
+</html>

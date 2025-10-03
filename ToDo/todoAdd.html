@@ -1,0 +1,11 @@
+<div class="card p-3 w-50 ">
+  <h3>Add Task</h3>
+  <input type="text" class="form-control mb-2" placeholder="Task name" ng-model="newTask">
+  <select class="form-select mb-2" ng-model="newPriority">
+    <option value="High">High</option>
+    <option value="Medium" selected>Medium</option>
+    <option value="Low">Low</option>
+  </select>
+  <input type="date" class="form-control mb-2" ng-model="newDue">
+  <button class="btn btn-primary" ng-click="addTask()">Add Task</button>
+</div>

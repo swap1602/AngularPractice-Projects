@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="app">
+<head>
+  <meta charset="UTF-8">
+  <title>$apply vs Without</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+</head>
+<body ng-controller="MainCtrl">
+
+  <h2 style="color:red">Without $apply</h2>
+  <p>Time (UI): {{time1}}</p>
+  <p>Check Console: value is changing, but UI is stuck!</p>
+  <button ng-click="startWithoutApply()">Start (No $apply)</button>
+
+  <hr>
+
+  <h2 style="color:green">With $apply</h2>
+  <p>Time (UI): {{time2}}</p>
+  <button ng-click="startWithApply()">Start (With $apply)</button>
+
+  <script>
+    var app = angular.module("app", []);
+
+    app.controller("MainCtrl", function($scope) {
+      $scope.time1 = "Not started";
+      $scope.time2 = "Not started";
+
+      //  Without $apply: value changes in JS but view doesn't update
+      $scope.startWithoutApply = function() {
+        setInterval(function() {
+          $scope.time1 = new Date().toLocaleTimeString();
+          console.log("Without $apply:", $scope.time1);
+          // UI won't refresh because Angular doesn't know
+        }, 1000);
+      };
+
+      //  With $apply: value changes and UI updates
+      $scope.startWithApply = function() {
+        setInterval(function() {
+          if(!$scope.$$phase) { 
+            $scope.$apply(function() {
+              $scope.time2 = new Date().toLocaleTimeString();
+            });
+          }
+        }, 1000);
+      };
+    });
+  </script>
+</body>
+</html>

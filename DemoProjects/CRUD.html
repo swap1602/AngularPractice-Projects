@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="crudApp">
+<head>
+  <meta charset="UTF-8">
+  <title>AngularJS CRUD</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+</head>
+<body ng-controller="crudController" class="container my-4">
+
+  <h2 class="text-center mb-4">User Management</h2>
+
+  <!-- Form -->
+  <div class="card p-3 mb-4">
+    <form name="userForm" ng-submit="saveUser(userForm)" novalidate>
+      <div class="row g-3">
+
+        <!-- Name -->
+        <div class="col-md-4">
+          <input type="text" 
+                 name="name" 
+                 class="form-control" 
+                 ng-model="user.name" 
+                 placeholder="Name" 
+                 required>
+          <div class="text-danger" 
+               ng-show="(userForm.$submitted || userForm.name.$touched) && userForm.name.$error.required">
+            Name is required
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="col-md-4">
+          <input type="email" 
+                 name="email" 
+                 class="form-control" 
+                 ng-model="user.email" 
+                 placeholder="Email" 
+                 ng-pattern="/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/" 
+                 required>
+          
+          <!-- Required error -->
+          <div class="text-danger" 
+               ng-show="(userForm.$submitted || userForm.email.$touched) && userForm.email.$error.required">
+            Email is required
+          </div>
+
+          <!-- Invalid email format error -->
+          <div class="text-danger" 
+               ng-show="(userForm.$submitted || userForm.email.$touched) && 
+                        (userForm.email.$error.email || userForm.email.$error.pattern)">
+            Enter a valid email (e.g., abc@example.com)
+          </div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="col-md-4 d-flex align-items-start gap-2">
+          <button type="submit" 
+                  class="btn btn-success"
+                  ng-disabled="userForm.$invalid">
+            {{ user.id ? 'Update' : 'Add' }}
+          </button>
+          <button type="button" class="btn btn-secondary" ng-click="resetForm()">Clear</button>
+        </div>
+
+      </div>
+    </form>
+  </div>
+
+  <!-- Search -->
+  <div class="mb-3">
+    <input type="text" class="form-control" placeholder="Search users..." ng-model="searchText">
+  </div>
+
+  <!-- Table -->
+  <table class="table table-bordered table-striped" ng-show="users.length > 0">
+    <thead class="table-dark">
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th style="width:150px">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr ng-repeat="u in users | filter:searchText track by u.id">
+        <td>{{u.id}}</td>
+        <td>{{u.name}}</td>
+        <td>{{u.email}}</td>
+        <td>
+          <button class="btn btn-warning btn-sm" ng-click="editUser(u)">Edit</button>
+          <button class="btn btn-danger btn-sm" ng-click="deleteUser(u.id)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="text-muted" ng-show="users.length === 0">No users found. Please add one.</p>
+
+<script>
+var app = angular.module("crudApp", []);
+
+app.controller("crudController", function($scope) {
+
+  // Load users from localStorage
+  var storedUsers = localStorage.getItem("users");
+  $scope.users = storedUsers ? JSON.parse(storedUsers) : [];
+
+  // Generate nextId dynamically
+  function getNextId() {
+    if ($scope.users.length === 0) return 1;
+    return Math.max.apply(Math, $scope.users.map(u => u.id)) + 1;
+  }
+  var nextId = getNextId();
+
+  // Save to localStorage helper
+  function saveToStorage() {
+    localStorage.setItem("users", JSON.stringify($scope.users));
+  }
+
+  // CREATE / UPDATE
+  $scope.saveUser = function(form) {
+    if (form.$invalid) return;
+
+    if ($scope.user.id) {
+      // Update
+      var index = $scope.users.findIndex(u => u.id === $scope.user.id);
+      $scope.users[index] = angular.copy($scope.user);
+    } else {
+      // Create
+      $scope.user.id = nextId++;
+      $scope.users.push(angular.copy($scope.user));
+    }
+    saveToStorage();
+    $scope.resetForm();
+  };
+
+  // EDIT
+  $scope.editUser = function(u) {
+    $scope.user = angular.copy(u);
+  };
+
+  // DELETE
+  $scope.deleteUser = function(id) {
+    $scope.users = $scope.users.filter(u => u.id !== id);
+    saveToStorage();
+    nextId = getNextId(); // recalc nextId
+  };
+
+  // RESET
+  $scope.resetForm = function() {
+    $scope.user = {};
+    if ($scope.userForm) {
+      $scope.userForm.$setPristine();
+      $scope.userForm.$setUntouched();
+      $scope.userForm.$submitted = false;
+
+      // Reset touched state for individual fields
+      if ($scope.userForm.name) $scope.userForm.name.$touched = false;
+      if ($scope.userForm.email) $scope.userForm.email.$touched = false;
+    }
+  };
+
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AngularJS Form States</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+  <style>
+    .status {
+      font-family: Arial, sans-serif;
+      margin-top: 15px;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      width: 350px;
+      background: #f9f9f9;
+    }
+    .status p { margin: 4px 0; }
+    .error { color: red; font-size: 14px; }
+  </style>
+</head>
+<body ng-app="myApp" ng-controller="myCtrl">
+  <h2>AngularJS Form State Demo</h2>
+  <form name="demoForm" novalidate>
+    <!-- Input Field -->
+    <label>Enter Username:</label>
+    <input type="text" name="username" ng-model="user.name" ng-required="true">
+    <!-- Error Message -->
+    <span class="error" ng-show="demoForm.username.$dirty && demoForm.username.$invalid">
+      Username is required.
+    </span>
+    <!-- Live Status -->
+    <div class="status">
+      <p><strong>Form State Tracking:</strong></p>
+      <p>$dirty: {{ demoForm.username.$dirty }}</p>
+      <p>$pristine: {{ demoForm.username.$pristine }}</p>
+      <p>$touched: {{ demoForm.username.$touched }}</p>
+      <p>$untouched: {{ demoForm.username.$untouched }}</p>
+      <p>$valid: {{ demoForm.username.$valid }}</p>
+      <p>$invalid: {{ demoForm.username.$invalid }}</p>
+    </div>
+  </form>
+  <script>
+    var app = angular.module("myApp", []);
+    app.controller("myCtrl", function($scope) {
+      $scope.user = {};
+    });
+  </script>
+</body>
+</html>

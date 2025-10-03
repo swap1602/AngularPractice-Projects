@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+<body ng-app = "myApp" ng-controller="myCntrl">
+<ul>
+<li ng-repeat="teach in teacher"> {{ teach.name }} -> index {{$index}}
+<ul>
+<li ng-repeat="stud in teach.student"> {{ stud.name }} - parentindex -> {{$parent.$index }} - index -> {{$index}}
+</li>
+</ul>
+</li>
+</ul>
+<script>
+var myApp = angular
+.module("myApp", [])
+.controller("myCntrl",function($scope){
+    
+var teacher = 
+[
+{ name : "Swapnil",
+	student :[
+    {name : "Sahil"},
+    {name : "Saurabh"},
+    {name : "Santosh"},
+    ]
+},
+{ name : "Swapnil",
+	student :[
+    {name : "Sahil"},
+    {name : "Saurabh"},
+    {name : "Santosh"},
+    ]
+},
+{ name : "Swapnil",
+	student :[
+    {name : "Sahil"},
+    {name : "Saurabh"},
+    {name : "Santosh"},
+    ]
+}
+];
+
+$scope.teacher = teacher;
+});
+</script>
+</body>
+</html>

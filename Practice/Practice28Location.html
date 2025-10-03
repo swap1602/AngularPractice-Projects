@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="myApp">
+<head>
+  <meta charset="UTF-8">
+  <title>$location Example</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+</head>
+<body ng-controller="MainCtrl" class="container mt-5">
+
+  <h2 class="mb-3">$location Example</h2>
+  <button class="btn btn-primary me-2" ng-click="showUrlInfo()">Show URL Info</button>
+  <button class="btn btn-success me-2" ng-click="goToContact()">Go to /contact</button>
+  <button class="btn btn-warning" ng-click="setQuery()">Set Query Param</button>
+
+  <hr>
+  <pre>{{info}}</pre>
+
+  <script>
+    var app = angular.module("myApp", []);
+
+    app.controller("MainCtrl", function($scope, $location) {
+      $scope.info = "Click a button to see $location in action";
+
+      // Show parts of current URL
+      $scope.showUrlInfo = function() {
+        $scope.info = {
+          absUrl: $location.absUrl(),
+          protocol: $location.protocol(),
+          host: $location.host(),
+          port: $location.port(),
+          path: $location.path(),
+          search: $location.search(),
+          hash: $location.hash()
+        };
+      };
+
+      // Change path
+      $scope.goToContact = function() {
+        $location.path("/contact");
+        $scope.info = "Changed path to /contact";
+      };
+
+      // Set query params
+      $scope.setQuery = function() {
+        $location.search({ user: "swapnil", role: "admin" });
+        $scope.info = "Added query params ?user=swapnil&role=admin";
+      };
+    });
+  </script>
+</body>
+</html>

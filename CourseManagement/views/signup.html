@@ -1,0 +1,22 @@
+<!-- views/signup.html -->
+<div class="container mt-4">
+  <h2>Signup</h2>
+  <form ng-submit="signup()">
+    <div class="mb-3">
+      <label class="form-label">Username</label>
+      <input type="text" ng-model="username" class="form-control" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Password</label>
+      <input type="password" ng-model="password" class="form-control" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Role</label>
+      <select ng-model="role" class="form-select" required>
+        <option value="Student">Student</option>
+        <option value="Instructor">Instructor</option>
+      </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Signup</button>
+  </form>
+</div>

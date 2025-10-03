@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Location with Angular-Route</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- AngularJS -->
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular-route.min.js"></script>
+</head>
+<body ng-app="myApp" ng-controller="routeController" class="bg-light">
+
+    <div class="container py-5">
+        <h2 class="text-center mb-4">🚀 Routing using Location</h2>
+
+        <div class="d-flex justify-content-center gap-3 mb-4">
+            <button class="btn btn-primary" ng-click="goto('/home')">Home</button>
+            <button class="btn btn-success" ng-click="goto('/about')">About</button>
+            <button class="btn btn-warning" ng-click="goto('/contact')">Contact</button>
+        </div>
+
+        <div class="card shadow p-4">
+        <ng-view></ng-view>
+        <pre>{{info | json}}</pre>
+        </div>
+    </div>
+
+    <script>
+        var app = angular.module("myApp", ["ngRoute"]);
+        app.config(function($routeProvider){
+            $routeProvider
+                .when("/home", {
+                    template: "<h3> Home Page</h3><p class='text-muted'>This is the home page.</p>"
+                })
+                .when("/about", {
+                    template: "<h3> About Page</h3><p class='text-muted'>This is the about page.</p>"
+                })
+                .when("/contact", {
+                    template: "<h3> Contact Page</h3><p class='text-muted'>This is the contact page.</p>"
+                })
+                .otherwise({ redirectTo: "/home" });
+        });
+
+        app.controller("routeController", function($scope, $location){
+            $scope.goto = function(path){
+                $location.path(path);
+            };
+            
+        $scope.showUrl = function(){
+        $scope.info = {
+        absUrl: $location.absUrl(),
+        path: $location.path(),
+        port: $location.port()
+        };
+       };
+       
+       $scope.showUrl();
+       $scope.$on('$locationChangeSuccess', function(){
+       $scope.showUrl();
+       });
+      });   
+    </script>
+
+    <!-- Bootstrap JS (optional, for components like modals, dropdowns, etc.) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

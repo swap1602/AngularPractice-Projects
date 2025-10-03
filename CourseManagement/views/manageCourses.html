@@ -1,0 +1,23 @@
+<div class="container">
+  <h3>Manage Courses (Instructor)</h3>
+  <form ng-submit="addCourse()" class="d-flex mb-3">
+    <input type="text" class="form-control me-2" placeholder="Course Name" ng-model="newName" required>
+    <input type="text" class="form-control me-2" placeholder="Category" ng-model="newCategory" required>
+    <select class="form-select me-2" ng-model="newLevel" required>
+      <option>Beginner</option>
+      <option>Intermediate</option>
+      <option>Advanced</option>
+    </select>
+    <button class="btn btn-primary">Add</button>
+  </form>
+
+  <ul class="list-group">
+    <li class="list-group-item d-flex justify-content-between align-items-center"
+        ng-repeat="course in courses">
+      <span><b>{{course.name}}</b> - {{course.category}} ({{course.level}})</span>
+      <div>
+        <button class="btn btn-sm btn-danger" ng-click="deleteCourse($index)">Delete</button>
+      </div>
+    </li>
+  </ul>
+</div>

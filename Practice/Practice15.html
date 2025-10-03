@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+<body ng-app="myApp">
+<div ng-controller="myCntrl">
+<p>Student FirstName: {{ stud.firstName }} </p>
+<p>Student LastName: {{ stud.lastName }} </p>
+<p>Student Age: {{ stud.Age }} </p>
+<p>Student FullName: {{ stud.firstName +" "+ stud.lastName}}
+</div>
+<script>
+var myApp = angular.module("myApp", []);
+myApp.controller("myCntrl",function($scope){
+var student = {
+firstName : "Swapnil",
+lastName : "Limgude",
+Age : "25"
+};
+$scope.stud = student;
+});
+</script>
+</body>
+</html>

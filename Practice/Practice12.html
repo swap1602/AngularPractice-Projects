@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<div ng-app="myApp" ng-controller="clickController">
+    <h2>AngularJS ng-click Directive</h2>
+    <button ng-click="count = count + 1">Click Me!</button>
+    <p>Button clicked {{count}} times.</p>
+</div>
+<script>
+var app = angular.module('myApp', []);
+app.controller('clickController', function($scope) {
+  $scope.count = 0;
+});
+</script></body>
+</html>

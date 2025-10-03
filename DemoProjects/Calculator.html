@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AngularJS Calculator</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+  <style>
+    .calculator {
+      max-width: 400px;
+      margin: 40px auto;
+      padding: 20px;
+      border-radius: 8px;
+      background: #f9f9f9;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+    .calculator h3 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .result {
+      font-weight: bold;
+      color: #333;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body ng-app="calcApp" ng-controller="calcCtrl" class="container">
+
+  <div class="calculator">
+    <h3>AngularJS Calculator</h3>
+
+    <!-- Input Fields -->
+    <div class="form-group">
+      <label>Enter Number A:</label>
+      <input type="number" ng-model="a" class="form-control">
+    </div>
+    <div class="form-group">
+      <label>Enter Number B:</label>
+      <input type="number" ng-model="b" class="form-control">
+    </div>
+
+    <!-- Buttons to call Controller Functions -->
+    <div class="btn-group btn-group-justified">
+      <a class="btn btn-primary" ng-click="operation='add'">Add</a>
+      <a class="btn btn-success" ng-click="operation='subtract'">Subtract</a>
+      <a class="btn btn-warning" ng-click="operation='multiply'">Multiply</a>
+      <a class="btn btn-danger" ng-click="operation='divide'">Divide</a>
+    </div>
+
+    <!-- Result Display -->
+    <p class="result" ng-if="operation">
+      Result: {{ calculate() }}
+    </p>
+  </div>
+
+  <script>
+    var app = angular.module("calcApp", []);
+    app.controller("calcCtrl", function($scope) {
+      $scope.a = 0;
+      $scope.b = 0;
+      $scope.operation = "";
+
+      $scope.calculate = function() {
+        switch($scope.operation) {
+          case "add": return $scope.a + $scope.b;
+          case "subtract": return $scope.a - $scope.b;
+          case "multiply": return $scope.a * $scope.b;
+          case "divide": return $scope.b != 0 ? ($scope.a / $scope.b) : "Error: Divide by 0";
+          default: return "";
+        }
+      };
+    });
+  </script>
+
+</body>
+</html>

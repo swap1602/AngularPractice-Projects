@@ -1,0 +1,44 @@
+<div class="mx-5">
+  <h3 class="mb-2">Products</h3>
+
+  <!-- Success message -->
+  <div class="alert alert-success" ng-if="message">
+    {{ message }}
+  </div>
+
+  <div class="row g-2"> <!-- no gutter -->
+    <div class="col-6 col-sm-4 col-md-3 col-lg-2" ng-repeat="p in products track by p.id">
+      <div class="card h-100 shadow-sm">
+
+        <!-- Image -->
+        <div style="height:100px; overflow:hidden;">
+          <img ng-src="{{ p.image || 'https://via.placeholder.com/300x200?text=No+Image' }}"
+               class="w-100 h-100" style="object-fit:contain; background:#f5f5f5;" alt="{{ p.title }}">
+        </div>
+
+        <!-- Card Body -->
+        <div class="card-body d-flex flex-column py-1 px-1 text-center">
+          <h6 class="card-title text-truncate mb-1" style="font-size:0.8rem;">{{ p.title }}</h6>
+          <p class="card-text text-truncate mb-1" style="font-size:0.7rem;">{{ p.description }}</p>
+          <p class="fw-bold mt-auto mb-1" style="font-size:0.8rem;">₹{{ p.price }}</p>
+
+          <!-- Quantity selector -->
+          <div class="mb-1" ng-if="!isAdminUser">
+            <label class="form-label mb-0" style="font-size:0.75rem;">Qty:
+              <input type="number" min="1" ng-model="p.qty" class="form-control form-control-sm d-inline-block" style="width:50px;">
+            </label>
+          </div>
+
+          <!-- Add to Cart button -->
+          <button class="btn btn-primary btn-sm w-100" ng-if="!isAdminUser" ng-click="addToCart(p)" style="font-size:0.75rem;">
+            Add
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div ng-if="products.length === 0" class="alert alert-warning mt-3">
+    No products available.
+  </div>
+</div>

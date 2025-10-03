@@ -1,0 +1,17 @@
+<div class="container">
+  <h3>Available Courses</h3>
+  <div class="d-flex mb-3">
+    <input type="text" class="form-control me-2" placeholder="Search..." ng-model="searchText">
+    <select class="form-select me-2" ng-model="filterCategory">
+      <option value="">All Categories</option>
+      <option>JavaScript</option>
+      <option>Python</option>
+      <option>Java</option>
+    </select>
+  </div>
+  <ul class="list-group">
+    <li class="list-group-item" ng-repeat="course in courses | filter:{name: searchText, category: filterCategory}">
+      <b>{{course.name}}</b> - {{course.category}} ({{course.level}})
+    </li>
+  </ul>
+</div>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="myApp">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo for Querry Params</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- AngularJS -->
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular-route.js"></script>
+    <script src="Querryparams.js"></script>
+</head>
+
+<body class="container py-4">
+
+    <h1 class="mb-4 text-primary">Query Params Demo</h1>
+
+    <!-- Navigation Buttons -->
+    <div class="mb-4">
+        <a href="#!/search?keyword=laptop&brand=dell" class="btn btn-outline-primary me-2">Search Laptop (Dell)</a>
+        <a href="#!/search?keyword=phone&brand=samsung" class="btn btn-outline-success me-2">Search Phone (Samsung)</a>
+        <a href="#!/search?keyword=tv&brand=sony" class="btn btn-outline-danger">Search TV (Sony)</a>
+    </div>
+
+    <hr>
+
+    <!-- ng-view for templates -->
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <div ng-view></div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS (optional) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

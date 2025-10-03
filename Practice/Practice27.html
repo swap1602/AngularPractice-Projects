@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="eventApp">
+<head>
+  <meta charset="UTF-8">
+  <title>Sibling Communication Example</title>
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+  <style>
+    .card { margin-bottom: 15px; }
+  </style>
+</head>
+<body class="container py-4" ng-controller="ParentCtrl">
+
+  <!-- Parent -->
+  <div class="card shadow-sm border-primary">
+    <div class="card-body">
+      <h2 class="text-primary">👨 Parent Controller</h2>
+      <p><strong>Message from Child:</strong> <span class="text-success">{{msgFromChild}}</span></p>
+      <button class="btn btn-primary me-2" ng-click="sendToChildren()">📢 Broadcast to Both Children</button>
+    </div>
+  </div>
+
+  <!-- Child 1 -->
+  <div class="card shadow-sm border-info" ng-controller="Child1Ctrl">
+    <div class="card-body">
+      <h3 class="text-info">👦 Child 1</h3>
+      <p><strong>Message from Parent:</strong> <span class="text-danger">{{msgFromParent}}</span></p>
+      <p><strong>Message from Sibling:</strong> <span class="text-warning">{{msgFromSibling}}</span></p>
+      <button class="btn btn-warning" ng-click="sendToParent()">⬆️ Emit to Parent</button>
+      <button class="btn btn-secondary" ng-click="sendToBrother()">➡️ Talk to Child 2</button>
+    </div>
+  </div>
+
+  <!-- Child 2 -->
+  <div class="card shadow-sm border-success" ng-controller="Child2Ctrl">
+    <div class="card-body">
+      <h3 class="text-success">👧 Child 2</h3>
+      <p><strong>Message from Parent:</strong> <span class="text-danger">{{msgFromParent}}</span></p>
+      <p><strong>Message from Sibling:</strong> <span class="text-info">{{msgFromSibling}}</span></p>
+      <button class="btn btn-secondary" ng-click="sendToSibling()">➡️ Talk to Child 1</button>
+      <button class="btn btn-warning" ng-click="sendToParent()">⬆️ Emit to Parent</button>
+    </div>
+  </div>
+
+  <script>
+    var app = angular.module("eventApp", []);
+
+    // Parent Controller
+    app.controller("ParentCtrl", function($scope) {
+      $scope.msgFromChild = "";
+
+      // Listen to child's message (generic)
+      $scope.$on("childToParent", function(event, data) {
+        $scope.msgFromChild = data;
+      });
+
+      // Broadcast to all children
+      $scope.sendToChildren = function() {
+        $scope.$broadcast("parentToChildren", "Hello Children 👋 from Parent");
+      };
+
+      // Relay Child1 → Child2
+      $scope.$on("child1ToParent", function(event, data) {
+        $scope.$broadcast("child1ToChild2", data);
+      });
+
+      // Relay Child2 → Child1
+      $scope.$on("child2ToParent", function(event, data) {
+        $scope.$broadcast("child2ToChild1", data);
+      });
+    });
+
+    // Child 1
+    app.controller("Child1Ctrl", function($scope) {
+      $scope.msgFromParent = "";
+      $scope.msgFromSibling = "";
+
+      // Listen to parent
+      $scope.$on("parentToChildren", function(event, data) {
+        $scope.msgFromParent = data;
+      });
+
+      // Listen to Child2 messages
+      $scope.$on("child2ToChild1", function(event, data) {
+        $scope.msgFromSibling = data;
+      });
+
+      // Emit message upwards
+      $scope.sendToParent = function() {
+        $scope.$emit("childToParent", "Hi Parent, I’m Child 1 🙋");
+      };
+
+      // Send message to Child2 (via parent)
+      $scope.sendToBrother = function() {
+        $scope.$emit("child1ToParent", "Hello Child 2 👋 from Child 1 💌");
+      };
+    });
+
+    // Child 2
+    app.controller("Child2Ctrl", function($scope) {
+      $scope.msgFromParent = "";
+      $scope.msgFromSibling = "";
+
+      // Listen to parent
+      $scope.$on("parentToChildren", function(event, data) {
+        $scope.msgFromParent = data;
+      });
+
+      // Listen to Child1 messages
+      $scope.$on("child1ToChild2", function(event, data) {
+        $scope.msgFromSibling = data;
+      });
+
+      // Emit message upwards
+      $scope.sendToParent = function() {
+        $scope.$emit("childToParent", "Hi Parent, I’m Child 2 🙋");
+      };
+
+      // Send message to Child1 (via parent)
+      $scope.sendToSibling = function() {
+        $scope.$emit("child2ToParent", "Hello Child 1 👋 from Child 2 💌");
+      };
+    });
+  </script>
+
+  <!-- Bootstrap JS (optional) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

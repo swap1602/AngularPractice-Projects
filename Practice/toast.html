@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="myApp">
+
+<head>
+  <meta charset="UTF-8">
+  <title>AngularJS Toaster Fix</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/angularjs-toaster/2.3.0/toaster.min.css"/>
+  <style>
+    .toast-top-right { z-index: 99999 !important; }
+  </style>
+</head>
+
+<body ng-controller="MainController">
+
+  <toaster-container toaster-options="{'position-class':'toast-top-right','time-out':3000}"></toaster-container>
+
+  <button ng-click="showSuccess()">Show Success</button>
+  <button ng-click="showError()">Show Error</button>
+
+  <!-- AngularJS -->
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular-animate.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/angularjs-toaster/2.3.0/toaster.min.js"></script>
+
+  <script>
+    var app = angular.module("myApp", ["ngAnimate","toaster"]);
+
+    app.controller("MainController", function($scope, toaster){
+      $scope.showSuccess = function() {
+        toaster.pop('success','Success','This is a success toast!');
+      };
+      $scope.showError = function() {
+        toaster.pop('error','Error','This is an error toast!');
+      };
+    });
+  </script>
+</body>
+</html>

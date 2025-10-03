@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AngularJS Form Validation</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+  <style>
+    .error { color: red; }
+  </style>
+</head>
+<body ng-app="formApp" ng-controller="formCtrl" class="container">
+
+  <h2 class="text-center">Login Form</h2>
+  <hr>
+
+  <!-- AngularJS Form -->
+  <form name="loginForm" novalidate>
+    <!-- Username -->
+    <div class="form-group">
+      <label>Username:</label>
+      <input type="text" name="username" ng-model="user.username" ng-required="true" class="form-control">
+      <span class="error" ng-show="loginForm.username.$touched && loginForm.username.$invalid">
+        Username is required.
+      </span>
+    </div>
+
+    <!-- Password -->
+    <div class="form-group">
+      <label>Password:</label>
+      <input type="password" name="password" ng-model="user.password" ng-required="true" class="form-control">
+      <span class="error" ng-show="loginForm.password.$touched && loginForm.password.$invalid">
+        Password is required.
+      </span>
+    </div>
+
+    <!-- Submit Button -->
+    <button type="submit" class="btn btn-primary"
+            ng-disabled="loginForm.$invalid"
+            ng-click="submitForm()">
+      Login
+    </button>
+  </form>
+
+  <p ng-if="submitted">Login Successful for {{ user.username }}</p>
+  <script>
+    var app = angular.module("formApp", []);
+    app.controller("formCtrl", function($scope) {
+      $scope.user = {};
+      $scope.submitted = false;
+
+      $scope.submitForm = function() {
+        if ($scope.user.username && $scope.user.password) {
+          $scope.submitted = true;
+        }
+      };
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,148 @@
+<div class="mx-5">
+  <h3 class="mb-3">Order Requests</h3>
+
+  <div ng-if="message" class="alert alert-info">{{ message }}</div>
+
+  <ul class="nav nav-tabs">
+    <li class="nav-item">
+      <a class="nav-link active" data-bs-toggle="tab" href="#pending">Pending Orders</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" data-bs-toggle="tab" href="#confirmed">Confirmed Orders</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" data-bs-toggle="tab" href="#cancelled">Cancelled Orders</a>
+  </ul>
+
+  <div class="tab-content mt-3">
+    <!-- Pending Orders -->
+    <div id="pending" class="tab-pane fade show active">
+      <div class="table-responsive">
+        <table class="table table-bordered table-striped align-middle" ng-if="pendingOrders.length > 0">
+          <thead class="table-light">
+            <tr>
+              <th>OrderId</th>
+              <th>Username</th>
+              <th>Items</th>
+              <th>Quantity</th>
+              <th>Price (₹)</th>
+              <th>Total (₹)</th>
+              <th>OrderTotal (₹)</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="r in pendingOrders">
+              <td>{{ r.id }}</td>
+              <td>{{ r.username }}</td>
+              <td>
+                <div ng-repeat="item in r.items">{{ item.title }}</div>
+              </td>
+              <td>
+                <div ng-repeat="item in r.items">{{ item.quantity }}</div>
+              </td>
+              <td>
+                <div ng-repeat="item in r.items">{{ item.price | number:2 }}</div>
+              </td>
+              <td>
+                <div ng-repeat="item in r.items">{{ item.totalPrice | number:2 }}</div>
+              </td>
+              <td><strong>₹{{ r.totalPrice | number:2 }}</strong></td>
+              <td>
+                <button class="btn btn-sm btn-success mb-1" ng-click="completeOrder(r)">Complete</button>
+                <button class="btn btn-sm btn-danger mb-1" ng-click="cancelOrder(r)">Cancel</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <div ng-if="pendingOrders.length === 0" class="alert alert-warning mt-2">
+          No pending orders.
+        </div>
+      </div>
+    </div>
+
+    <!-- Confirmed Orders -->
+    <div id="confirmed" class="tab-pane fade">
+      <div class="table-responsive">
+        <table class="table table-bordered table-striped align-middle" ng-if="confirmedOrders.length > 0">
+          <thead class="table-light">
+            <tr>
+              <th>OrderId</th>
+              <th>Username</th>
+              <th>Items</th>
+              <th>Quantity</th>
+              <th>Price (₹)</th>
+              <th>Total (₹)</th>
+              <th>OrderTotal (₹)</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="r in confirmedOrders">
+              <td>{{ r.id }}</td>
+              <td>{{ r.username }}</td>
+              <td>
+                <div ng-repeat="item in r.items">{{ item.title }}</div>
+              </td>
+              <td>
+                <div ng-repeat="item in r.items">{{ item.quantity }}</div>
+              </td>
+              <td>
+                <div ng-repeat="item in r.items">{{ item.price | number:2 }}</div>
+              </td>
+              <td>
+                <div ng-repeat="item in r.items">{{ item.totalPrice | number:2 }}</div>
+              </td>
+              <td><strong>₹{{ r.totalPrice | number:2 }}</strong></td>
+              <td><span class="text-success fw-bold">Confirmed</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <div ng-if="confirmedOrders.length === 0" class="alert alert-info mt-2">
+          No confirmed orders yet.
+        </div>
+      </div>
+    </div>
+    <!-- Canceled Orders -->
+    <div id="cancelled" class="tab-pane fade">
+      <div class="table-responsive">
+        <table class="table table-bordered table-striped align-middle" ng-if="cancelledOrders.length > 0">
+          <thead class="table-light">
+            <tr>
+              <th>OrderId</th>
+              <th>Username</th>
+              <th>Items</th>
+              <th>Quantity</th>
+              <th>Price (₹)</th>
+              <th>Total (₹)</th>
+              <th>OrderTotal (₹)</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="r in cancelledOrders track by r.id">
+              <td>{{ r.id }}</td>
+              <td>{{ r.username }}</td>
+              <td>
+                <div ng-repeat="item in r.items">{{ item.title }}</div>
+              </td>
+              <td>
+                <div ng-repeat="item in r.items">{{ item.quantity }}</div>
+              </td>
+              <td>
+                <div ng-repeat="item in r.items">{{ item.price | number:2 }}</div>
+              </td>
+              <td>
+                <div ng-repeat="item in r.items">{{ item.totalPrice | number:2 }}</div>
+              </td>
+              <td><strong>₹{{ r.totalPrice | number:2 }}</strong></td>
+              <td><span class="text-danger fw-bold">Cancelled</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <div ng-if="cancelledOrders.length === 0" class="alert alert-info mt-2">
+          No cancelled orders.
+        </div>
+      </div>
+  </div>
+</div>

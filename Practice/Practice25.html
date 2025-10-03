@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="app">
+<head>
+  <meta charset="UTF-8">
+  <title>$apply vs $digest vs None (Visual)</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+  <style>
+    .box {
+      width: 100px;
+      height: 100px;
+      margin: 10px;
+      display: inline-block;
+      border: 2px solid #333;
+      text-align: center;
+      line-height: 100px;
+      font-weight: bold;
+      color: white;
+    }
+  </style>
+</head>
+<body ng-controller="MainCtrl">
+
+  <h2 style="color:red">❌ Without $apply</h2>
+  <div class="box" ng-style="{'background': color1}">
+    {{time1}}
+  </div>
+  <br>
+  <button ng-click="startWithoutApply()">Start (No $apply)</button>
+
+  <hr>
+
+  <h2 style="color:orange">⚠️ With $digest</h2>
+  <div class="box" ng-style="{'background': color2}">
+    {{time2}}
+  </div>
+  <br>
+  <button ng-click="startWithDigest()">Start (With $digest)</button>
+
+  <hr>
+
+  <h2 style="color:green">✅ With $apply</h2>
+  <div class="box" ng-style="{'background': color3}">
+    {{time3}}
+  </div>
+  <br>
+  <button ng-click="startWithApply()">Start (With $apply)</button>
+
+  <script>
+    var app = angular.module("app", []);
+
+    app.controller("MainCtrl", function($scope) {
+      $scope.time1 = "No start";
+      $scope.time2 = "No start";
+      $scope.time3 = "No start";
+
+      $scope.color1 = "gray";
+      $scope.color2 = "gray";
+      $scope.color3 = "gray";
+
+      // helper: generate random color
+      function randomColor() {
+        return "hsl(" + Math.floor(Math.random()*360) + ", 70%, 50%)";
+      }
+
+      //  Without $apply: UI frozen
+      $scope.startWithoutApply = function() {
+        setInterval(function() {
+          $scope.time1 = new Date().toLocaleTimeString();
+          $scope.color1 = randomColor();
+          console.log("Without $apply:", $scope.time1, $scope.color1);
+        }, 1000);
+      };
+
+      //  With $digest: manually refresh UI
+      $scope.startWithDigest = function() {
+        setInterval(function() {
+          $scope.time2 = new Date().toLocaleTimeString();
+          $scope.color2 = randomColor();
+          console.log("With $digest:", $scope.time2, $scope.color2);
+          $scope.$digest(); // force Angular to refresh
+        }, 1000);
+      };
+
+      //  With $apply: auto refresh
+      $scope.startWithApply = function() {
+        setInterval(function() {
+          if(!$scope.$$phase) {
+            $scope.$apply(function() {
+              $scope.time3 = new Date().toLocaleTimeString();
+              $scope.color3 = randomColor();
+            });
+          }
+        }, 1000);
+      };
+    });
+  </script>
+</body>
+</html>

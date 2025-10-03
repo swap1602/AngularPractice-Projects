@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="shoppingApp">
+<head>
+  <meta charset="UTF-8">
+  <title>Shopping List</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+  <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+</head>
+<body class="w3-padding">
+  <div ng-controller="ShoppingController" class="w3-card w3-padding w3-light-grey" style="max-width:400px;margin:auto;">
+    <h2 class="w3-center">Shopping List</h2>
+    <input class="w3-input w3-border w3-margin-bottom" type="text" ng-model="newItem" placeholder="Enter item">
+    <button class="w3-button w3-green w3-block" ng-click="addItem()">Add</button>
+    <ul class="w3-ul w3-margin-top">
+      <li class="w3-bar" ng-repeat="item in shoppingList track by $index">
+        <span class="w3-bar-item">{{item}}</span>
+        <button class="w3-button w3-red w3-bar-item w3-right" ng-click="deleteItem($index)">Delete</button>
+      </li>
+    </ul>
+    <p class="w3-text-red" ng-if="errorMessage">{{errorMessage}}</p>
+  </div>
+
+  <script>
+    angular.module('shoppingApp', [])
+    .controller('ShoppingController', function($scope) {
+      const STORAGE_KEY = 'shoppingList';
+
+      // Load from localStorage if available
+      $scope.shoppingList = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      $scope.errorMessage = '';
+
+      $scope.addItem = function() {
+        const newItem = $scope.newItem ? $scope.newItem.trim() : '';
+        if (newItem === '') {
+          $scope.errorMessage = 'Please enter an item.';
+          return;
+        }
+        if ($scope.shoppingList.some(item=>item.toLowerCase() === newItem.toLowerCase())) { // case-sensitive check
+          $scope.errorMessage = 'This item is already in the list.';
+          return;
+        }
+        $scope.shoppingList.push(newItem);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify($scope.shoppingList));
+        $scope.newItem = '';
+        $scope.errorMessage = '';
+      };
+      $scope.deleteItem = function(index) {
+        $scope.shoppingList.splice(index, 1);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify($scope.shoppingList));
+      };
+    });
+  </script>
+
+</body>
+</html>

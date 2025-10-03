@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="watchApp">
+<head>
+  <meta charset="UTF-8">
+  <title>$watch Multiple Values Example</title>
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+</head>
+<body class="container py-4" ng-controller="MainCtrl">
+
+  <h2 class="text-primary">$scope.$watch - Multiple Values</h2>
+
+  <div class="row mb-3">
+    <div class="col-md-6">
+      <label class="form-label">Enter A:</label>
+      <input type="number" class="form-control" ng-model="a">
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">Enter B:</label>
+      <input type="number" class="form-control" ng-model="b">
+    </div>
+  </div>
+
+  <div class="alert alert-info">
+    <strong>Live Sum (A + B):</strong> {{sum}}
+  </div>
+
+  <p class="text-muted">Check console for detailed watcher logs 🔍</p>
+
+  <script>
+    var app = angular.module("watchApp", []);
+
+    app.controller("MainCtrl", function($scope) {
+      $scope.a = 0;
+      $scope.b = 0;
+      $scope.sum = 0;
+
+      // Watch A
+      $scope.$watch("a", function(newVal, oldVal) {
+        if (newVal !== oldVal) {
+          console.log("A changed:", oldVal, "→", newVal);
+        }
+        $scope.sum = $scope.a + $scope.b;
+      });
+
+      // Watch B
+      $scope.$watch("b", function(newVal, oldVal) {
+        if (newVal !== oldVal) {
+          console.log("B changed:", oldVal, "→", newVal);
+        }
+        $scope.sum = $scope.a + $scope.b;
+      });
+
+      // Watch an expression directly
+      $scope.$watch(
+        function() { return $scope.a + $scope.b; }, // watch expression
+        function(newVal, oldVal) {
+          if (newVal !== oldVal) {
+            console.log("Sum changed:", oldVal, "→", newVal);
+          }
+        }
+      );
+    });
+  </script>
+</body>
+</html>

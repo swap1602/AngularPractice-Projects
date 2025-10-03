@@ -1,0 +1,111 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #f4f6f9;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+.container {
+  width: 100%;
+  max-width: 420px;
+  background: #fff;
+  padding: 25px 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+form {
+  max-width: 355px;
+  width: 100%;
+  padding: 35px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+label {
+  display: block;
+  margin-top: 10px;
+  font-weight: bold;
+  color: #444;
+}
+
+h2, h3 {
+  text-align: center;
+  margin-bottom: 15px;
+  color: #333;
+}
+input {
+  width: 100%;
+  padding: 8px;
+  margin-top: 5px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+input:focus {
+  border-color: #4a90e2;
+  outline: none;
+}
+
+input.ng-invalid.ng-touched {
+  border-color: #e74c3c;
+  background: #ffeaea;
+}
+
+span {
+  font-size: 12px;
+  color: #e74c3c;
+}
+.gender-container {
+  display: flex;
+  align-items: center; /* Align label and radios vertically */
+  gap: 10px; /* space between label and buttons */
+}
+
+.gender-container {
+  display: flex;
+  align-items: center; /* Aligns label and options vertically */
+  gap: 20px; /* Space between 'Gender:' and options */
+}
+
+.gender-group {
+  display: flex;
+  gap: 25px; /* Space between Male and Female options */
+}
+
+.gender-group label {
+  display: flex;
+  align-items: center; /* Ensures text and radio button are on the same line */
+  gap: 6px; /* Small space between radio and text */
+}
+
+.gender-group input[type="radio"] {
+  margin: 0; /* Removes default extra margin */
+}
+
+button {
+  margin-top: 15px;
+  width: 100%;
+  padding: 10px;
+  background: #4a90e2;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:disabled {
+  background: #bbb;
+  cursor: not-allowed;
+}
+pre {
+  background: #f9f9f9;
+  padding: 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  overflow-x: auto;
+}

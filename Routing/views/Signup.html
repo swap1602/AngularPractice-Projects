@@ -1,0 +1,60 @@
+<div class="container-fluid py-5" ng-controller="SignupController">
+  <p style="text-align: center;">Sign up your account to continue</p>
+  <div class="row justify-content-center">
+    <div class="col-lg-4 col-md-6 col-sm-10">
+      <div class="card shadow-sm">
+        <div class="card-body p-4">
+          <h2 class="text-center mb-4">Signup</h2>
+          <form name="signupForm" ng-submit="register()" novalidate>
+            <div class="mb-3">
+              <label class="form-label">Name</label><span style="color: red;">*</span>
+              <input type="text" class="form-control" name="nameField" ng-model="signup.name"
+                placeholder="Enter your name" required>
+              <div class="text-danger mt-1"
+                ng-show="signupForm.nameField.$touched && signupForm.nameField.$error.required">
+                Name is required.
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Email</label><span style="color: red;">*</span>
+              <input type="email" class="form-control" name="emailField" ng-model="signup.email"
+                placeholder="Enter your email" required ng-pattern="/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/">
+              <div class="text-danger mt-1"
+                ng-show="signupForm.emailField.$touched && signupForm.emailField.$error.required">
+                Email is required.
+              </div>
+              <div class="text-danger mt-1"
+                ng-show="signupForm.emailField.$touched && signupForm.emailField.$error.pattern">
+                Enter a valid email.
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Password</label><span style="color: red;">*</span>
+              <input type="password" class="form-control" name="passwordField" ng-model="signup.password"
+                placeholder="Enter password" required>
+              <div class="text-danger mt-1"
+                ng-show="signupForm.passwordField.$touched && signupForm.passwordField.$error.required">
+                Password is required.
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Confirm Password</label><span style="color: red;">*</span>
+              <input type="password" class="form-control" name="confirmPasswordField" ng-model="signup.confirmPassword"
+                placeholder="Confirm password" required>
+              <div class="text-danger mt-1"
+                ng-show="signupForm.confirmPasswordField.$touched && signup.confirmPassword !== signup.password">
+                Passwords do not match.
+              </div>
+            </div>
+            <div class="d-flex justify-content-center"> <button type="submit" class="btn btn-primary" ng-disabled="signupForm.$invalid">Signup</button>
+            </div>
+            <p style="text-align: center; margin-top: 2px;"><a href="#!/login">Login</a></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
